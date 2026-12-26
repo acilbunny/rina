@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Rina — Dari Tebban</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-bg: #EBF5FF;
+      --sky-soft: #DCEEFF;
+      --sky-accent: #4A89C4;
+      --sky-deep: #2B5B84;
+      --ivory: #FFFDF9;
+      --ink: #1E3A52;
+      --ink-muted: #55728B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 16%, rgba(168, 213, 255, 0.55), transparent 44%),
+        radial-gradient(circle at 86% 84%, rgba(255, 253, 249, 0.92), transparent 48%),
+        linear-gradient(160deg, var(--sky-bg) 0%, #F7FBFF 52%, var(--sky-soft) 100%);
+      overflow-x: hidden;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .envelope-wrapper {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope-card {
+      background: var(--ivory);
+      border: 2px solid #C7DFF5;
+      box-shadow: 0 18px 40px -15px rgba(43, 91, 132, 0.18);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: floatEnvelope 3.6s ease-in-out infinite;
+    }
+
+    .envelope-wrapper:hover .envelope-card {
+      animation-play-state: paused;
+      transform: translateY(-12px);
+      box-shadow: 0 24px 48px -16px rgba(43, 91, 132, 0.24);
+    }
+
+    .letter-paper {
+      background: var(--ivory);
+      border: 1.5px solid #CFE3F6;
+      box-shadow: 0 20px 50px -18px rgba(30, 58, 82, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes floatTrail {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.55) rotate(-8deg);
+      }
+      18% {
+        opacity: 0.95;
+        transform: translate(-50%, -65%) scale(1.05) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift-x)), calc(-50% - 75px)) scale(0.85) rotate(var(--drift-rot));
+      }
+    }
+
+    .emoji-trail {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.45rem;
+      line-height: 1;
+      z-index: 60;
+      user-select: none;
+      filter: drop-shadow(0 3px 6px rgba(43, 91, 132, 0.14));
+      animation: floatTrail 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1E3A52;
+      color: #FFFDF9;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 80;
+      box-shadow: 0 10px 24px rgba(30, 58, 82, 0.25);
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="py-8 px-4 sm:px-6">
+  <div id="trailLayer" aria-hidden="true"></div>
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- Kotak Kata Sandi -->
+  <div id="pinModal" class="hidden fixed inset-0 z-70 flex items-center justify-center bg-[#1E3A52]/40 backdrop-blur-xs px-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#FFFDF9] border-2 border-[#C7DFF5] p-6 sm:p-7 text-center shadow-2xl">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#E6F2FD] text-[#2B5B84] text-2xl mb-3 border border-[#C6DFF6]">
+        🔒
+      </div>
+      <h3 class="font-hand text-3xl text-[#1E3A52] font-bold mb-1">Masukkan Kata Sandi</h3>
+      <p class="text-xs text-[#55728B] mb-4">Khusus buat Rina biar suratnya tetap rahasia</p>
+
+      <input
+        id="pinInput"
+        type="password"
+        placeholder="Ketik kata sandi di sini..."
+        autocomplete="off"
+        class="w-full px-4 py-2.5 rounded-full border border-[#C7DFF5] bg-[#F3F9FF] text-[#1E3A52] text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#4A89C4] mb-4"
+      />
+
+      <div class="flex items-center justify-center gap-2">
+        <button id="cancelPinBtn" type="button" class="flex-1 px-4 py-2.5 rounded-full bg-[#F2F8FF] hover:bg-[#E2F0FF] text-[#2B5B84] border border-[#C9E0F5] text-sm font-medium transition cursor-pointer">
+          Batal
+        </button>
+        <button id="submitPinBtn" type="button" class="flex-1 px-4 py-2.5 rounded-full bg-[#4A89C4] hover:bg-[#3B77B0] text-white text-sm font-semibold transition cursor-pointer">
+          Buka Surat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-2xl mx-auto">
+    <!-- Amplop Pembuka -->
+    <section id="envelopeSection" class="max-w-md mx-auto my-10">
+      <div id="openEnvelopeBtn" class="envelope-wrapper" role="button" tabindex="0" aria-label="Buka surat untuk Rina">
+        <div class="envelope-card rounded-3xl p-7 sm:p-9 text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#E6F2FD] text-[#2B5B84] text-3xl mb-4 border border-[#C6DFF6]">
+            ❄️
+          </div>
+          <p class="text-xs uppercase tracking-[0.18em] text-[#55728B] font-semibold mb-2">Sebuah Catatan Kecil untuk Rina 🩵</p>
+          <h1 class="font-hand text-4xl sm:text-5xl text-[#1E3A52] font-bold mb-2">Dear Rina</h1>
+          <p class="text-sm text-[#55728B] mb-6">Dari Tebban • Klik amplop untuk membaca</p>
+          <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4A89C4] hover:bg-[#3B77B0] text-white text-sm font-semibold transition">
+            Buka Surat <span>→</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi Surat Utama -->
+    <section id="letterSection" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2" data-html2canvas-ignore="true">
+        <button id="backEnvelopeBtn" type="button" class="px-4 py-2 rounded-full bg-[#FFFDF9] hover:bg-[#F2F8FF] text-[#2B5B84] border border-[#C9E0F5] text-sm font-medium transition cursor-pointer">
+          ← Tutup Amplop
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="copyTextBtn" type="button" class="px-4 py-2 rounded-full bg-[#FFFDF9] hover:bg-[#F2F8FF] text-[#2B5B84] border border-[#C9E0F5] text-sm font-medium transition cursor-pointer">
+            Salin Teks
+          </button>
+          <button id="savePngBtn" type="button" class="px-4 py-2 rounded-full bg-[#4A89C4] hover:bg-[#3B77B0] text-white text-sm font-semibold transition cursor-pointer">
+            Simpan Kartu (PNG)
+          </button>
+        </div>
+      </div>
+
+      <!-- Lembar Surat -->
+      <article id="letterCard" class="letter-paper rounded-3xl p-6 sm:p-10">
+        <header class="border-b border-[#DCEBFA] pb-5 mb-6">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#5A7D9B] font-semibold mb-2">Dari Tebban</p>
+          <h2 class="font-hand text-4xl sm:text-5xl text-[#1E3A52] font-bold leading-tight">
+            Dear Rina,
+          </h2>
+        </header>
+
+        <div id="letterBody" class="space-y-4 text-[15px] sm:text-[16px] leading-relaxed text-[#1E3A52]">
+          <p>
+            sekarang dipanggilnya rina, atau masih 'mis' atau udh 'ya' , ya? wkwkw.. Perasaan dulu masih ngetake video musically sm tiktok, ehh sekarang udh gede aja. dulu ngeliat orang pulang kerja terus neng ngegumam 'enak yaa kerja , jadi pengen cepet² gede.' nahh sekarang udh gedee, neng juga udh dapet kerjaan walaupun kita harus ldr hehe dan teban ucapin selamat walaupun harus ldr gapapa yg penting neng disana have fun, dikelilingi orang yg baik sm neng, dilancarkan kerjaannya, urusannya, segala masalah dan sehat² teruss.. sayangnya sampai saat ini teban belom diberi pekerjaan yang tetap, hanya mengandalkan cpns yang diharapkan pekerjaan yg jelas untuk orangtua, hehe. Anyway, udh bertambah yaa umurnya. semoga menjadi pribadi yang lebih baik lagi (teban berharap neng masih ngejalanin sholat disana, walau mungkin bolong². Tapi neng udh gede juga kok, teban cm mau neng inget aja sm pesan alm. eyang) semoga menjadi anak yg sukses, segala yg diharapkan yg baik² semoga terkabul. jangan lupa jaga kesehatan dan boost vitamin, kita gatau kesehatan kita gmn kedepannya. Ciee balik² ke indo dah putih pasti krn angin jepang wkwk. gimana winternya disana? enak yaa ultah disiram salju. Sekedar saran aja yaa neng, balik kesini jadi perawat, kalo senggang bisa ngajar bocah bahasa jepang. atau egk jadi intrepreter atau penerjemah antara dua orang dari bahasa indo ke jepang dan sebaliknya, atau jadi costumer service tapi  kliennya orang jepang. Semangat ya neng, teban yakin usaha neng selama ini dan jerih payah neng akan terbayarkan dengan kesuksesan neng, aamiin. Request dongg harusnya pas nyampe jepang bikin vlog trus post ke youtube kek oeang².. tapi karena dah terlanjur, yauda tar ultah aja bikinnya yaa, ini request lohh wkwkw.. sehat² terus nengg ..
+          </p>
+        </div>
+
+        <!-- Galeri Foto -->
+        <div class="mt-7 pt-6 border-t border-[#DCEBFA]" data-html2canvas-ignore="true">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#5A7D9B] font-semibold mb-3">
+            Throwback & Kenangan 🩵
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <figure class="rounded-2xl overflow-hidden border border-[#CFE3F6] bg-[#F3F9FF]">
+              <img src="rina-masa-kecil.jpg" alt="Kenangan masa kecil" class="w-full h-52 object-cover" loading="lazy" />
+              <figcaption class="text-[11px] text-[#55728B] px-2.5 py-2 text-center">16/08/2008</figcaption>
+            </figure>
+            <figure class="rounded-2xl overflow-hidden border border-[#CFE3F6] bg-[#F3F9FF]">
+              <img src="rina-kolase.jpg" alt="Kolase sepupu rasa sahabat" class="w-full h-52 object-cover" loading="lazy" />
+              <figcaption class="text-[11px] text-[#55728B] px-2.5 py-2 text-center">sepupu rasa sahabat</figcaption>
+            </figure>
+            <figure class="rounded-2xl overflow-hidden border border-[#CFE3F6] bg-[#F3F9FF]">
+              <img src="rina-ui.jpg" alt="Foto di depan LBI FIB UI" class="w-full h-52 object-cover" loading="lazy" />
+              <figcaption class="text-[11px] text-[#55728B] px-2.5 py-2 text-center">LBI FIB UI</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const envelopeSection = document.getElementById('envelopeSection');
+    const letterSection = document.getElementById('letterSection');
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const backEnvelopeBtn = document.getElementById('backEnvelopeBtn');
+    const copyTextBtn = document.getElementById('copyTextBtn');
+    const savePngBtn = document.getElementById('savePngBtn');
+    const letterCard = document.getElementById('letterCard');
+    const trailLayer = document.getElementById('trailLayer');
+    const toastEl = document.getElementById('toast');
+
+    const pinModal = document.getElementById('pinModal');
+    const pinInput = document.getElementById('pinInput');
+    const cancelPinBtn = document.getElementById('cancelPinBtn');
+    const submitPinBtn = document.getElementById('submitPinBtn');
+
+    // Ganti kata sandi di sini sesuai mau kamu
+    const SECRET_PIN = 'rina';
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2400);
+    }
+
+    function openPinModal() {
+      pinInput.value = '';
+      pinModal.classList.remove('hidden');
+      setTimeout(() => pinInput.focus(), 80);
+    }
+
+    function closePinModal() {
+      pinModal.classList.add('hidden');
+    }
+
+    function checkPinAndOpen() {
+      const entered = pinInput.value.trim();
+      if (entered !== SECRET_PIN) {
+        showToast('Kata sandi salah! Coba lagi ya.');
+        pinInput.focus();
+        return;
+      }
+      closePinModal();
+      envelopeSection.classList.add('hidden');
+      letterSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeLetter() {
+      letterSection.classList.add('hidden');
+      envelopeSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    openEnvelopeBtn.addEventListener('click', openPinModal);
+    openEnvelopeBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPinModal();
+      }
+    });
+
+    cancelPinBtn.addEventListener('click', closePinModal);
+    submitPinBtn.addEventListener('click', checkPinAndOpen);
+    pinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPinAndOpen();
+      if (e.key === 'Escape') closePinModal();
+    });
+
+    backEnvelopeBtn.addEventListener('click', closeLetter);
+
+    const trailEmojis = ['🩵', '❄️', '✨', '🌸', '🤍', '⭐'];
+    let lastTrailTime = 0;
+    let lastTrailX = 0;
+    let lastTrailY = 0;
+    let emojiIndex = 0;
+
+    function spawnEmojiTrail(x, y) {
+      const now = performance.now();
+      const distance = Math.hypot(x - lastTrailX, y - lastTrailY);
+
+      if (now - lastTrailTime < 65 || distance < 26) return;
+
+      lastTrailTime = now;
+      lastTrailX = x;
+      lastTrailY = y;
+
+      const el = document.createElement('span');
+      el.className = 'emoji-trail';
+      el.textContent = trailEmojis[emojiIndex % trailEmojis.length];
+      emojiIndex++;
+
+      const driftX = (Math.random() * 44 - 22).toFixed(0);
+      const driftRot = (Math.random() * 40 - 20).toFixed(0);
+
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.setProperty('--drift-x', `${driftX}px`);
+      el.style.setProperty('--drift-rot', `${driftRot}deg`);
+
+      trailLayer.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      spawnEmojiTrail(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        const touch = e.touches[0];
+        spawnEmojiTrail(touch.clientX, touch.clientY);
+      }
+    }, { passive: true });
+
+    copyTextBtn.addEventListener('click', () => {
+      const heading = 'Dear Rina,';
+      const bodyText = Array.from(document.querySelectorAll('#letterBody p'))
+        .map((p) => p.innerText.trim())
+        .join('\n\n');
+      const fullText = `${heading}\n\n${bodyText}`;
+
+      const ta = document.createElement('textarea');
+      ta.value = fullText;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Teks surat berhasil disalin!');
+    });
+
+    savePngBtn.addEventListener('click', async () => {
+      savePngBtn.disabled = true;
+      const prevLabel = savePngBtn.textContent;
+      savePngBtn.textContent = 'Menyimpan...';
+
+      try {
+        const canvas = await html2canvas(letterCard, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#FFFDF9',
+          ignoreElements: (el) => el.hasAttribute('data-html2canvas-ignore')
+        });
+        const link = document.createElement('a');
+        link.download = 'surat-untuk-rina.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Kartu berhasil disimpan (PNG)!');
+      } catch {
+        showToast('Gagal menyimpan PNG, coba lagi ya');
+      } finally {
+        savePngBtn.disabled = false;
+        savePngBtn.textContent = prevLabel;
+      }
+    });
+  </script>
+</body>
+</html>
