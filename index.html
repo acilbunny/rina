@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Untuk Rina — Dari Tebban</title>
+  <title>Untuk Rina — Dari TeBan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -138,12 +138,12 @@
         🔒
       </div>
       <h3 class="font-hand text-3xl text-[#1E3A52] font-bold mb-1">Masukkan Kata Sandi</h3>
-      <p class="text-xs text-[#55728B] mb-4">Khusus buat Rina biar suratnya tetap rahasia</p>
+      <p class="text-xs text-[#55728B] mb-4">Buat Yang Nambah Umur</p>
 
       <input
         id="pinInput"
         type="password"
-        placeholder="Ketik kata sandi di sini..."
+        placeholder="yey nambah umur..."
         autocomplete="off"
         class="w-full px-4 py-2.5 rounded-full border border-[#C7DFF5] bg-[#F3F9FF] text-[#1E3A52] text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#4A89C4] mb-4"
       />
@@ -167,9 +167,9 @@
           <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#E6F2FD] text-[#2B5B84] text-3xl mb-4 border border-[#C6DFF6]">
             ❄️
           </div>
-          <p class="text-xs uppercase tracking-[0.18em] text-[#55728B] font-semibold mb-2">Sebuah Catatan Kecil untuk Rina 🩵</p>
+          <p class="text-xs uppercase tracking-[0.18em] text-[#55728B] font-semibold mb-2">Buat Rina🩵</p>
           <h1 class="font-hand text-4xl sm:text-5xl text-[#1E3A52] font-bold mb-2">Dear Rina</h1>
-          <p class="text-sm text-[#55728B] mb-6">Dari Tebban • Klik amplop untuk membaca</p>
+          <p class="text-sm text-[#55728B] mb-6">Dari TeBan • Klik amplop untuk membaca</p>
           <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4A89C4] hover:bg-[#3B77B0] text-white text-sm font-semibold transition">
             Buka Surat <span>→</span>
           </span>
@@ -219,11 +219,11 @@
               <figcaption class="text-[11px] text-[#55728B] px-2.5 py-2 text-center">16/08/2008</figcaption>
             </figure>
             <figure class="rounded-2xl overflow-hidden border border-[#CFE3F6] bg-[#F3F9FF]">
-              <img src="rina-kolase.jpg" alt="Kolase sepupu rasa sahabat" class="w-full h-52 object-cover" loading="lazy" />
+              <img src="rina-school-era.jpg" alt="School era" class="w-full h-52 object-cover" loading="lazy" />
               <figcaption class="text-[11px] text-[#55728B] px-2.5 py-2 text-center">sepupu rasa sahabat</figcaption>
             </figure>
             <figure class="rounded-2xl overflow-hidden border border-[#CFE3F6] bg-[#F3F9FF]">
-              <img src="rina-ui.jpg" alt="Foto di depan LBI FIB UI" class="w-full h-52 object-cover" loading="lazy" />
+              <img src="rina-ujian.jpg" alt="Foto Terakhir sebelum ke Jepang" class="w-full h-52 object-cover" loading="lazy" />
               <figcaption class="text-[11px] text-[#55728B] px-2.5 py-2 text-center">LBI FIB UI</figcaption>
             </figure>
           </div>
@@ -249,7 +249,7 @@
     const submitPinBtn = document.getElementById('submitPinBtn');
 
     // Ganti kata sandi di sini sesuai mau kamu
-    const SECRET_PIN = 'rina';
+    const SECRET_PIN = 'Rina-chan birthday';
 
     let toastTimer = null;
     function showToast(message) {
@@ -274,7 +274,7 @@
     function checkPinAndOpen() {
       const entered = pinInput.value.trim();
       if (entered !== SECRET_PIN) {
-        showToast('Kata sandi salah! Coba lagi ya.');
+        showToast('inimah yang ngisi bukan Rina.');
         pinInput.focus();
         return;
       }
@@ -307,7 +307,7 @@
 
     backEnvelopeBtn.addEventListener('click', closeLetter);
 
-    const trailEmojis = ['🩵', '❄️', '✨', '🌸', '🤍', '⭐'];
+    const trailEmojis = ['🩵', '❄️', '🧁', '🌸', '🎂', '🎈'];
     let lastTrailTime = 0;
     let lastTrailX = 0;
     let lastTrailY = 0;
